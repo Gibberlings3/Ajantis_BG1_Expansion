@@ -141,6 +141,11 @@ REDISTRIBUTION NOTE: The Ajantis BG1 Expansion Mod was created to be freely enjo
 
 HISTORY
 
+Version 23:
+-typo corrections for Simplified Chinese.
+-removed doubled good bye lines for crossmod with EndlessBG1 direct BGII transition (are included in EndlessBG1).
+-unification of tra file names in folder and in paths of tp2: all upeer case so case sensitive install with weidu v251 on Linux will not fail.
+
 Version 22:
 -change backslashes to slashes in path names in tp2 (fix text encoding errors on EE for Linux).
 -Set correct index of TLK file in EET.
