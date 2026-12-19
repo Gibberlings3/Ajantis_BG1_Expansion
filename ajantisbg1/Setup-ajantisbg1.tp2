@@ -9,14 +9,14 @@
 //For BG1:TotSC, this mod adds the BG1NPC Ajantis romance, and a friendship path
 //For BGT, BG:EE, and EET this mod adds the Ajantis friendship path and some more romance reactions in addition to the BG1NPC Project
 
-BACKUP ~AjantisBG1/Backup~
+BACKUP ~ajantisbg1/Backup~
 AUTHOR ~Please post at G3 or Kerzenburgforum, refer to readme.~
 
 //MODDER
 
-VERSION ~22~ //
+VERSION ~23~ //
 
-README ~AjantisBG1/docs/readme.ajantisbg1.%LANGUAGE%.txt~ ~AjantisBG1/docs/readme.ajantisbg1.english.txt~
+README ~ajantisbg1/Docs/readme.ajantisbg1.%LANGUAGE%.txt~ ~ajantisbg1/Docs/readme.ajantisbg1.english.txt~
 
 
 ALWAYS
@@ -28,24 +28,24 @@ ALWAYS
  END
 
  ACTION_IF GAME_IS ~tutu tutu_totsc~ THEN BEGIN
-    INCLUDE ~AjantisBG1/lib/ajantis_tutu.tpa~
-    INCLUDE ~AjantisBG1/lib/g3_tutu_cpmvars.tpa~
+    INCLUDE ~ajantisbg1/lib/ajantis_tutu.tpa~
+    INCLUDE ~ajantisbg1/lib/g3_tutu_cpmvars.tpa~
 
     /* Tell the player it is using Tutu */
     PRINT @1
  END 
 
  ACTION_IF GAME_IS ~bgt~ THEN BEGIN
-    INCLUDE ~AjantisBG1/lib/ajantis_bgt.tpa~
-    INCLUDE ~AjantisBG1/lib/g3_bgt_cpmvars.tpa~
+    INCLUDE ~ajantisbg1/lib/ajantis_bgt.tpa~
+    INCLUDE ~ajantisbg1/lib/g3_bgt_cpmvars.tpa~
 
      /* Tell the player it is using BGT stuff */
       PRINT @2
  END 
 
  ACTION_IF GAME_IS ~bgee~ THEN BEGIN
-   INCLUDE ~AjantisBG1/lib/ajantis_bgee.tpa~
-   INCLUDE ~AjantisBG1/lib/g3_bgee_cpmvars.tpa~
+   INCLUDE ~ajantisbg1/lib/ajantis_bgee.tpa~
+   INCLUDE ~ajantisbg1/lib/g3_bgee_cpmvars.tpa~
   OUTER_SPRINT ~46137~ ~46137~
   OUTER_SPRINT ~46138~ ~46138~
   OUTER_SPRINT ~46139~ ~46139~
@@ -55,7 +55,7 @@ ALWAYS
  END
 
  ACTION_IF GAME_IS ~eet~ THEN BEGIN
-   INCLUDE ~AjantisBG1/lib/ajantis_eet.tpa~
+   INCLUDE ~ajantisbg1/lib/ajantis_eet.tpa~
       INCLUDE ~EET/other/cpmvars/eet_cpmvars.tpa~
   OUTER_SPRINT ~46137~ ~246137~
   OUTER_SPRINT ~46138~ ~246138~
@@ -108,7 +108,7 @@ ALWAYS
     INT_VAR
       infer_charsets = 1
     STR_VAR
-      tra_path = EVAL ~AjantisBG1/Translations/~
+      tra_path = EVAL ~ajantisbg1/Translations/~
       noconvert_array = fl#noconvert
       reload_array = fl#reload
   END
@@ -117,52 +117,52 @@ ALWAYS
 ACTION_IF GAME_IS ~bg1 totsc~ THEN BEGIN
 PRINT @3
 
-   INCLUDE ~AjantisBG1/lib/ajantis_bg1.tpa~
+   INCLUDE ~ajantisbg1/lib/ajantis_bg1.tpa~
 
 /* BG1 with TotSC installed */
    ACTION_IF GAME_IS ~totsc~ THEN BEGIN
-	INCLUDE ~AjantisBG1/lib/bg1.tpa~
+	INCLUDE ~ajantisbg1/lib/bg1.tpa~
    END ELSE BEGIN 
 
 /* BG1 without TotSC installed */
-	INCLUDE ~AjantisBG1/lib/totsc.tpa~
+	INCLUDE ~ajantisbg1/lib/totsc.tpa~
    END
 END 
 
 /*
     //TRAs declared in LANGUAGE must be reloaded
-  LOAD_TRA ~AjantisBG1/Translations/%LANGUAGE%/game.tra~
+  LOAD_TRA ~ajantisbg1/Translations/%LANGUAGE%/game.tra~
 */
 
 END
 
 
-AUTO_TRA ~AjantisBG1/Translations/%s~
+AUTO_TRA ~ajantisbg1/Translations/%s~
 
 
 LANGUAGE ~English~
          ~English~
-         ~AjantisBG1/Translations/English/Setup-AjantisBG1.tra~
-         ~AjantisBG1/Translations/English/game.tra~
-         ~AjantisBG1/Translations/English/journal.tra~
+         ~ajantisbg1/Translations/English/SETUP-AJANTISBG1.TRA~
+         ~ajantisbg1/Translations/English/GAME.TRA~
+         ~ajantisbg1/Translations/English/JOURNAL.TRA~
 
 LANGUAGE ~Francais~
          ~French~
-         ~AjantisBG1/Translations/French/Setup-AjantisBG1.tra~
-         ~AjantisBG1/Translations/French/game.tra~
-         ~AjantisBG1/Translations/French/journal.tra~
+         ~ajantisbg1/Translations/French/SETUP-AJANTISBG1.TRA~
+         ~ajantisbg1/Translations/French/GAME.TRA~
+         ~ajantisbg1/Translations/French/JOURNAL.TRA~
 
 LANGUAGE ~Deutsch~
          ~German~
-         ~AjantisBG1/Translations/German/Setup-AjantisBG1.tra~
-         ~AjantisBG1/Translations/German/game.tra~
-         ~AjantisBG1/Translations/German/journal.tra~
+         ~ajantisbg1/Translations/German/SETUP-AJANTISBG1.TRA~
+         ~ajantisbg1/Translations/German/GAME.TRA~
+         ~ajantisbg1/Translations/German/JOURNAL.TRA~
 
 LANGUAGE ~Simplified Chinese~
-         ~schinese~
-         ~AjantisBG1/Translations/Schinese/INSTALL.tra~
-         ~AjantisBG1/Translations/Schinese/game.tra~
-         ~AjantisBG1/Translations/Schinese/journal.tra~
+         ~Schinese~
+         ~ajantisbg1/Translations/Schinese/INSTALL.TRA~
+         ~ajantisbg1/Translations/Schinese/GAME.TRA~
+         ~ajantisbg1/Translations/Schinese/JOURNAL.TRA~
 
 BEGIN @0
 REQUIRE_PREDICATE GAME_IS ~totsc tutu tutu_totsc bgt bgee eet~ @25
@@ -182,22 +182,22 @@ FORBID_COMPONENT ~EET_end.tp2~ ~1~ @26
 
 /* Ajantis Friendship path */
 
-   COMPILE EVALUATE_BUFFER ~AjantisBG1/Friendship/Ajantis_friendship_d.d~
+   COMPILE EVALUATE_BUFFER ~ajantisbg1/Friendship/Ajantis_friendship_d.d~
 
 
 ACTION_IF GAME_IS ~tutu tutu_totsc bgt bgee eet~ THEN BEGIN
 /* for totsc scripts will be installed below */
 
-EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~AjantisBG1/Friendship/Ajantis_friendship.baf~
+EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~ajantisbg1/Friendship/Ajantis_friendship.baf~
 EVALUATE_BUFFER 
 
 /* compatibility with BG1NPC romance */
 ACTION_IF (MOD_IS_INSTALLED ~bg1npc.tp2~ ~20~) OR (MOD_IS_INSTALLED ~bg1npc.tp2~ ~21~) OR(MOD_IS_INSTALLED ~bg1npc.tp2~ ~22~) OR(MOD_IS_INSTALLED ~bg1npc.tp2~ ~23~) OR(MOD_IS_INSTALLED ~bg1npc.tp2~ ~24~) BEGIN
 /* make sure friendshipt doesn't start because of too low rep for romance */
-	EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~AjantisBG1/Friendship/Ajantis_friendship_bg1npcrom.baf~
+	EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~ajantisbg1/Friendship/Ajantis_friendship_bg1npcrom.baf~
 EVALUATE_BUFFER 
 /* in case BG1NPC romance ends, Ajantis shouldn't start friendship track from the beginning */
-	EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~AjantisBG1/Friendship/Variable_transfer.baf~
+	EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~ajantisbg1/Friendship/Variable_transfer.baf~
 EVALUATE_BUFFER
 END 
 
@@ -215,11 +215,11 @@ ACTION_IF GAME_IS ~tutu tutu_totsc bgt~ THEN BEGIN
     WRITE_EVALUATED_ASCII 0x280 ~FLAM5~ #32 // script name / DV
 END
 
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Friendship/Tutu_Interjections.d~
-  USING ~AjantisBG1/translations/%LANGUAGE%/BG_Interjections.tra~
-EXTEND_BOTTOM ~%tutu_var%ajantis.bcs~ ~AjantisBG1/Friendship/Tutu_Interjections.baf~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Friendship/Tutu_Interjections.d~
+  USING ~ajantisbg1/Translations/%LANGUAGE%/BG_INTERJECTIONS.TRA~
+EXTEND_BOTTOM ~%tutu_var%ajantis.bcs~ ~ajantisbg1/Friendship/Tutu_Interjections.baf~
 EVALUATE_BUFFER 
-  USING ~AjantisBG1/translations/%LANGUAGE%/BG_Interjections.tra~
+  USING ~ajantisbg1/Translations/%LANGUAGE%/BG_INTERJECTIONS.TRA~
 
 
 END
@@ -228,8 +228,8 @@ END
 /* content for EE: banter and romance conflicts */
 
 ACTION_IF GAME_IS ~bgee eet~ THEN BEGIN
-  COMPILE EVALUATE_BUFFER ~AjantisBG1/ee/Ajantis_ee.d~
-  EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~AjantisBG1/ee/Ajantis_ee.baf~
+  COMPILE EVALUATE_BUFFER ~ajantisbg1/EE/Ajantis_ee.d~
+  EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~ajantisbg1/EE/Ajantis_ee.baf~
 EVALUATE_BUFFER 
 END
 
@@ -239,14 +239,14 @@ END
 /* Sarevok is dead dialogue. Will only trigger for BG:EE/EET if EBG1 is installed, i.e. if game remains in BG1 after Sarevok's death. */
 ACTION_IF GAME_IS ~bgt bgee eet~ THEN BEGIN
 
-EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~AjantisBG1/BG1_end/c#ajan_bg1end_bgt.baf~
+EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~ajantisbg1/BG1_end/c#ajan_bg1end_bgt.baf~
 EVALUATE_BUFFER 
-COMPILE EVALUATE_BUFFER ~AjantisBG1/BG1_end/c#ajan_bg1end_bgt.d~ USING ~AjantisBG1/translations/%LANGUAGE%/ajantisbg1_transition.tra~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/BG1_end/c#ajan_bg1end_bgt.d~ USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
 END
 
 /* extra dialogue for transition for BG1 -> BGII: BGT */
 ACTION_IF GAME_IS ~bgt~ THEN BEGIN
-COMPILE EVALUATE_BUFFER ~AjantisBG1/BG1_end/ajantisbg1_bgt_transition.d~ USING ~AjantisBG1/translations/%LANGUAGE%/ajantisbg1_transition.tra~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/BG1_end/ajantisbg1_bgt_transition.d~ USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
 END
 
 
@@ -260,7 +260,7 @@ END
 ACTION_IF GAME_IS ~bg1 totsc~ THEN BEGIN
 
 
-INCLUDE ~AjantisBG1/BG1_TriggerSimulations/BG1AreaCheck_emulation.tpa~
+INCLUDE ~ajantisbg1/BG1_TriggerSimulations/BG1AreaCheck_emulation.tpa~
 
 
 /* spells for detection of morning talks: Player1 gets fake spell, that will be cast to activate a morning talk. After the next rest, the spell will be restored, and the morning dialogue can be triggered via "HaveSpell()" Thank you Zed Nocear! */
@@ -277,8 +277,8 @@ IncrementGlobal("X#AjantisRomanceRestCounter","GLOBAL",1) SetGlobalTimer("X#Ajan
             COMPILE_BAF_TO_BCS
     END
     ELSE BEGIN
-        EXTEND_TOP ~dplayer3.BCS~ ~AjantisBG1/BG1_TriggerSimulations/dplayer3_add.BAF~
-        COPY ~AjantisBG1/BG1_TriggerSimulations/Z!FATIG1.SPL~ ~override~
+        EXTEND_TOP ~dplayer3.BCS~ ~ajantisbg1/BG1_TriggerSimulations/dplayer3_add.BAF~
+        COPY ~ajantisbg1/BG1_TriggerSimulations/Z!FATIG1.SPL~ ~override~
     END
 
 /* "Combat Counter" - Simulation, also from Zed Nocear */
@@ -294,7 +294,7 @@ COPY_EXISTING_REGEXP GLOB ~^alora[0-9]*\.cre~ ~override~
         END
     BUT_ONLY_IF_IT_CHANGES
 COPY_EXISTING ~alora.BCS~ ~override~
-    REPLACE_BCS_BLOCK ~AjantisBG1/BG1_TriggerSimulations/alora_old.baf~ ~AjantisBG1/BG1_TriggerSimulations/alora_new.baf~ //delete bad blocks
+    REPLACE_BCS_BLOCK ~ajantisbg1/BG1_TriggerSimulations/alora_old.baf~ ~ajantisbg1/BG1_TriggerSimulations/alora_new.baf~ //delete bad blocks
     BUT_ONLY_IF_IT_CHANGES
 
 COPY_EXISTING_REGEXP GLOB ~^branwe[0-9]*\.cre~ ~override~
@@ -326,117 +326,117 @@ COPY_EXISTING_REGEXP GLOB ~^xan[0-9]*\.cre~ ~override~
 //patching der Skripte für die CombatCounter() simulation
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~dplayer3.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~dplayer3.BCS~ ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~dplayer3.BCS~ ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~dplayer2.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~dplayer2.BCS~ ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~dplayer2.BCS~ ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~ajantis.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~ajantis.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~ajantis.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~alora.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~alora.BCS~    ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~alora.BCS~    ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~branwen.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~branwen.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~branwen.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~coran.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~coran.BCS~    ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~coran.BCS~    ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~dynaheir.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~dynaheir.BCS~ ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~dynaheir.BCS~ ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~edwin.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~edwin.BCS~    ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~edwin.BCS~    ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~eldoth.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~eldoth.BCS~   ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~eldoth.BCS~   ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~faldorn.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~faldorn.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~faldorn.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~garrick.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~garrick.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~garrick.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~imoen.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~imoen.BCS~    ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~imoen.BCS~    ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~jaheira.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~jaheira.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~jaheira.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~khalid.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~khalid.BCS~   ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~khalid.BCS~   ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~kagain.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~kagain.BCS~   ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~kagain.BCS~   ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~kivan.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~kivan.BCS~    ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~kivan.BCS~    ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~minsc.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~minsc.BCS~    ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~minsc.BCS~    ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~montaron.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~montaron.BCS~ ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~montaron.BCS~ ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~quayle.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~quayle.BCS~   ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~quayle.BCS~   ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~safana.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~safana.BCS~   ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~safana.BCS~   ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~sharteel.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~sharteel.BCS~ ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~sharteel.BCS~ ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~skie.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~skie.BCS~     ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~skie.BCS~     ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~tiax.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~tiax.BCS~     ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~tiax.BCS~     ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~viconia.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~viconia.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~viconia.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~xan.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~xan.BCS~      ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~xan.BCS~      ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~xzar.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~xzar.BCS~     ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~xzar.BCS~     ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
   END
 ACTION_IF (NOT FILE_CONTAINS_EVALUATED (~yeslick.BCS~ ~Z!EnemyAlreadySeen~))
   THEN BEGIN
-    EXTEND_BOTTOM ~yeslick.BCS~  ~AjantisBG1/BG1_TriggerSimulations/combatcounter.baf~
+    EXTEND_BOTTOM ~yeslick.BCS~  ~ajantisbg1/BG1_TriggerSimulations/combatcounter.baf~
 END
 
-  COPY ~AjantisBG1/Romance_BG1/Bam~ ~override~
+  COPY ~ajantisbg1/Romance_BG1/Bam~ ~override~
 
 /* Ajantis shield */
-  COPY ~AjantisBG1/Romance_BG1/Items/X#AJSBG1.itm~ ~override~
+  COPY ~ajantisbg1/Romance_BG1/Items/X#AJSBG1.itm~ ~override~
     SAY NAME1 @4
     SAY NAME2 @5
     SAY UNIDENTIFIED_DESC @6
@@ -453,91 +453,91 @@ END
 
 
  /* items */
-  COPY ~AjantisBG1/Romance_BG1/Items/X#AJNBG1.itm~ ~override~
+  COPY ~ajantisbg1/Romance_BG1/Items/X#AJNBG1.itm~ ~override~
     SAY NAME1 @8
     SAY NAME2 @8
     SAY UNIDENTIFIED_DESC @9
     SAY DESC @9
 
-  COPY ~AjantisBG1/Romance_BG1/Items/X#A2NBG1.itm~ ~override~
+  COPY ~ajantisbg1/Romance_BG1/Items/X#A2NBG1.itm~ ~override~
     SAY NAME1 @8
     SAY NAME2 @8
     SAY UNIDENTIFIED_DESC @10
     SAY DESC @10
 
 
-  COPY ~AjantisBG1/Romance_BG1/Items/X#AJRORI.itm~ ~override~
+  COPY ~ajantisbg1/Romance_BG1/Items/X#AJRORI.itm~ ~override~
     SAY NAME1 @11
     SAY NAME2 @11
     SAY UNIDENTIFIED_DESC @12
     SAY DESC @12
 
   /* creatures */
-  COPY ~AjantisBG1/Romance_BG1/CRE/X#AJDOUG.cre~ ~override~ //Douglas
+  COPY ~ajantisbg1/Romance_BG1/CRE/X#AJDOUG.cre~ ~override~ //Douglas
     SAY NAME1 @13
     SAY NAME2 @13
 
 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Romance_BG1/Scripts/Ajantisromnpc.baf~ 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Romance_BG1/Scripts/ReputationReaction.baf~ EVALUATE_BUFFER 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Friendship/Ajantis_friendship.baf~
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Romance_BG1/Scripts/Ajantisromnpc.baf~
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Romance_BG1/Scripts/ReputationReaction.baf~ EVALUATE_BUFFER
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Friendship/Ajantis_friendship.baf~
 EVALUATE_BUFFER 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Romance_BG1/Scripts/AjantisRom.baf~ EVALUATE_BUFFER 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Romance_BG1/Scripts/Ajantisiniflirts.baf~ 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Friendship/Variable_transfer.baf~
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Romance_BG1/Scripts/AjantisRom.baf~ EVALUATE_BUFFER
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Romance_BG1/Scripts/Ajantisiniflirts.baf~
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Friendship/Variable_transfer.baf~
 EVALUATE_BUFFER 
-EXTEND_TOP ~ajantis.bcs~ ~AjantisBG1/Romance_BG1/Scripts/AjantisRomCheckMatch.BAF~
+EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Romance_BG1/Scripts/AjantisRomCheckMatch.BAF~
 
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Romance_BG1/Scripts/x#ajdoug.baf~
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Romance_BG1/Scripts/x#ajrcut.baf~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Romance_BG1/Scripts/x#ajdoug.baf~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Romance_BG1/Scripts/x#ajrcut.baf~
 
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Romance_BG1/Dialogues/AjantisLTs.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/ajantisbhaallts.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/ajantisbhaallts_RA1.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/ajantisdreamlts.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/Ajantisiniflirts_d.d~
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Romance_BG1/Dialogues/Ajantis_RepReactions.d~ 
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/AjantisRomnpc_talks.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/Ajantis_Messenger.d~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Romance_BG1/Dialogues/AjantisLTs.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/ajantisbhaallts.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/ajantisbhaallts_RA1.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/ajantisdreamlts.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/Ajantisiniflirts_d.d~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Romance_BG1/Dialogues/Ajantis_RepReactions.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/AjantisRomnpc_talks.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/Ajantis_Messenger.d~
 
 ACTION_IF FILE_EXISTS ~data/ExpAreas.bif~ THEN BEGIN
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/AjantisLTs_Add.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/C#TROM.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/REPLACE_ROM.d~
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/ROM_interjections.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/AjantisLTs_Add.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/C#TROM.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/REPLACE_ROM.d~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/ROM_interjections.d~
 
 
 END ELSE BEGIN 
-COMPILE ~AjantisBG1/Romance_BG1/Dialogues/AjantisLTs_Add_noTotSC.d~
-USING ~AjantisBG1/translations/%LANGUAGE%/AjantisLTs_Add.tra~
+COMPILE ~ajantisbg1/Romance_BG1/Dialogues/AjantisLTs_Add_noTotSC.d~
+USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISLTS_ADD.TRA~
 END
 
 //Interjection. I_C_T does not work here.
-COMPILE ~AjantisBG1/Friendship/C#DUMP.d~
-COMPILE ~AjantisBG1/Friendship/REPLACE.d~
-COMPILE ~AjantisBG1/Friendship/BG_Interjections.d~
+COMPILE ~ajantisbg1/Friendship/C#DUMP.d~
+COMPILE ~ajantisbg1/Friendship/REPLACE.d~
+COMPILE ~ajantisbg1/Friendship/BG_Interjections.d~
 
 //PIDs
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Romance_BG1/Dialogues/AjantisPC_PID.d~
-COMPILE EVALUATE_BUFFER ~AjantisBG1/Romance_BG1/Dialogues/AjantisPCiniflirts.d~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Romance_BG1/Dialogues/AjantisPC_PID.d~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Romance_BG1/Dialogues/AjantisPCiniflirts.d~
 
 
 
 /* tavern-script blocks for "night talk" */
 
-EXTEND_BOTTOM ~AR1001.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0116.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0119.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0103.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0114.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0705.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0105.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR0133.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR2301.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR3304.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR3307.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR3351.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
-EXTEND_BOTTOM ~AR3357.BCS~ ~AjantisBG1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR1001.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0116.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0119.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0103.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0114.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0705.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0105.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR0133.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR2301.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR3304.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR3307.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR3351.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
+EXTEND_BOTTOM ~AR3357.BCS~ ~ajantisbg1/Romance_BG1/Scripts/C#Tavern_AD.BAF~
 
 END //BG1
 
@@ -546,24 +546,24 @@ END //BG1
 
 /* no check needed - if NTotSC is not installed, it will not show */
 
-COMPILE EVALUATE_BUFFER ~AjantisBG1/crossmod/ntotsc.d~ USING ~AjantisBG1/translations/%LANGUAGE%/crossmod.tra~
-EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~AjantisBG1/crossmod/ntotsc.baf~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/Crossmod/ntotsc.d~ USING ~ajantisbg1/Translations/%LANGUAGE%/CROSSMOD.TRA~
+EXTEND_TOP ~%tutu_var%ajantis.bcs~ ~ajantisbg1/Crossmod/ntotsc.baf~
 EVALUATE_BUFFER 
 
 /* crossmod for Transitions: good-bye dialogues */
 
 ACTION_IF (MOD_IS_INSTALLED ~transitions/setup-transitions.tp2~ ~0~) THEN BEGIN
   PRINT @23
-  COMPILE EVALUATE_BUFFER ~ajantisbg1/crossmod/ajantis_transitions.d~
-	USING ~AjantisBG1/translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
-  COMPILE EVALUATE_BUFFER ~ajantisbg1/crossmod/ajantis_transitions_endlessbg1_korlasz_tomb.d~
-	USING ~AjantisBG1/translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
-  EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/crossmod/ajantis_transitions.baf~
+  COMPILE EVALUATE_BUFFER ~ajantisbg1/Crossmod/ajantis_transitions.d~
+	USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
+  COMPILE EVALUATE_BUFFER ~ajantisbg1/Crossmod/ajantis_transitions_endlessbg1_korlasz_tomb.d~
+	USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
+  EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/Crossmod/ajantis_transitions.baf~
     EVALUATE_BUFFER 
   EXTEND_TOP ~ajantis.bcs~ ~ajantisbg1/BG1_end/c#ajan_bg1end_sod.baf~
     EVALUATE_BUFFER 
 /* Ajantis should not remain dead in case he was upon transition */
-  EXTEND_TOP ~#L_CUT09.bcs~ ~AjantisBG1/crossmod/ajantis_transitions_eet.baf~ 
+  EXTEND_TOP ~#L_CUT09.bcs~ ~ajantisbg1/Crossmod/ajantis_transitions_eet.baf~
     EVALUATE_BUFFER
 END
 
@@ -573,12 +573,13 @@ ACTION_IF (GAME_INCLUDES ~sod~ AND MOD_IS_INSTALLED ~c#endlessbg1.tp2~ ~0~) THEN
 
 PRINT @27 /* ~EndlessBG1 detected: Installing crossmod...~ */
 
+/* DEPRECATED - EndlessBG1 takes care of this.
 /* direct transition to BGII */
 // Get state @8 for BELT %BELT_ebg1_8% 
 /* ~I see. Still, the city is in your debt. Fare well, Hero of Baldur's Gate.~ */
-  OUTER_SET BELT_ebg1_8 = STATE_WHICH_SAYS 8 IN ~c#endlessbg1/translations/%s/DIALOGUES.TRA~ FROM ~BELT~
+  OUTER_SET BELT_ebg1_8 = STATE_WHICH_SAYS 8 IN ~c#endlessbg1/Translations/%s/DIALOGUES.TRA~ FROM ~BELT~
 <<<<<<<< ...inlined/ajantis_ebg1_bg1_transition.d
-I_C_T3 ~BELT~ %BELT_ebg1_8% C#AjantisBG1_Leaving
+I_C_T3 ~BELT~ %BELT_ebg1_8% C#ajantisbg1_Leaving
 /* non-romance case */
 == ~%AJANTIS_JOINED%~ IF ~InParty("Ajantis")
 	InMyArea("Ajantis") 
@@ -611,7 +612,8 @@ EscapeArea()~
 END
 >>>>>>>>
 COMPILE EVALUATE_BUFFER ~...inlined/ajantis_ebg1_bg1_transition.d~ 
-USING ~AjantisBG1/translations/%LANGUAGE%/ajantisbg1_transition.tra~
+USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
+*/
 
 /* Crossmod with EndlessBG1 "Korlasz Tomb in BG1 */
 ACTION_IF (MOD_IS_INSTALLED ~c#endlessbg1.tp2~ ~14~) BEGIN
@@ -664,11 +666,11 @@ END /* EndlessBG1 */
 ACTION_IF (GAME_INCLUDES ~sod~) THEN BEGIN
   /* only install this if it isn't installed already */
   ACTION_IF NOT (MOD_IS_INSTALLED ~ajantisbg2/setup-ajantisbg2.TP2~ ~0~) THEN BEGIN
-    EXTEND_TOP ~BD0103.bcs~ ~AjantisBG1/ee/sod_transition.baf~ 
+    EXTEND_TOP ~BD0103.bcs~ ~ajantisbg1/EE/sod_transition.baf~
   EVALUATE_BUFFER
   /* this is for the case that the player skips SoD in EET */
     ACTION_IF GAME_IS ~eet~ THEN BEGIN
-      EXTEND_TOP ~K#TELBGT.bcs~ ~AjantisBG1/ee/eet_transition.baf~ 
+      EXTEND_TOP ~K#TELBGT.bcs~ ~ajantisbg1/EE/eet_transition.baf~
   EVALUATE_BUFFER
     END
   END
@@ -715,20 +717,20 @@ END
 BUT_ONLY_IF_IT_CHANGES
 
 /* make sure Ajantis only complains about Korlasz' death if she actually tried to surrender */
-EXTEND_TOP ~BD0130.bcs~ ~AjantisBG1/ee/ajbg1_bd0130.baf~ EVALUATE_BUFFER
+EXTEND_TOP ~BD0130.bcs~ ~ajantisbg1/EE/ajbg1_bd0130.baf~ EVALUATE_BUFFER
 
 /* mute Ajantis' Farewell-DisplayStringHeads in case of romance */
-EXTEND_TOP ~BD0120.bcs~ ~AjantisBG1/ee/ajbg1_bd0120_rom.baf~ EVALUATE_BUFFER
-EXTEND_TOP ~BD0130.bcs~ ~AjantisBG1/ee/ajbg1_bd0120_rom.baf~ EVALUATE_BUFFER
+EXTEND_TOP ~BD0120.bcs~ ~ajantisbg1/EE/ajbg1_bd0120_rom.baf~ EVALUATE_BUFFER
+EXTEND_TOP ~BD0130.bcs~ ~ajantisbg1/EE/ajbg1_bd0120_rom.baf~ EVALUATE_BUFFER
 
 /* correct his farewell DisplayStringHead: "Athkatla" instead of "Waterdeep". There is no Order of the Radiant Heart in Waterdeep.
 #57802  // Though it makes my heart heavy, I must soon return to Waterdeep. */
 STRING_SET_EVALUATE (GAME_IS ~eet~ ? 257802 : 57802) @24 /* ~Though it makes my heart heavy, I must soon return to Athkatla.~ */
 
-EXTEND_TOP ~BDAJANTI.bcs~ ~AjantisBG1/BG1_end/c#ajan_bg1end_sod.baf~
+EXTEND_TOP ~BDAJANTI.bcs~ ~ajantisbg1/BG1_end/c#ajan_bg1end_sod.baf~
 EVALUATE_BUFFER 
-COMPILE EVALUATE_BUFFER ~AjantisBG1/BG1_end/c#ajan_bg1end_sod.d~ USING ~AjantisBG1/translations/%LANGUAGE%/ajantisbg1_transition.tra~
-COMPILE EVALUATE_BUFFER ~AjantisBG1/BG1_end/ajantisbg1_sod_transition.d~ USING ~AjantisBG1/translations/%LANGUAGE%/ajantisbg1_transition.tra~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/BG1_end/c#ajan_bg1end_sod.d~ USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/BG1_end/ajantisbg1_sod_transition.d~ USING ~ajantisbg1/Translations/%LANGUAGE%/AJANTISBG1_TRANSITION.TRA~
 
 
 /* Ajantis's dialogues */
@@ -737,7 +739,7 @@ COMPILE EVALUATE_BUFFER ~AjantisBG1/BG1_end/ajantisbg1_sod_transition.d~ USING ~
 COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/dialogue/greetingsdialogue.d~
 
 /* (T1) SoD kickout dialogue */
-COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/dialogue/kickoutdialogue.d~ USING ~AjantisBG1/translations/%LANGUAGE%/greetingsdialogue.tra~
+COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/dialogue/kickoutdialogue.d~ USING ~ajantisbg1/Translations/%LANGUAGE%/GREETINGSDIALOGUE.TRA~
 
 /* (T2/T3)) Ajantis's comments on SoD events */
 COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/dialogue/sod_event_comments.d~
@@ -1128,14 +1130,14 @@ REQUIRE_COMPONENT ~ajantisbg1.tp2~ ~0~  @90003 /* ~Ajantis NPC for SoD component
 REQUIRE_PREDICATE !(GAME_IS ~totsc~) @25
 
 /* Another fine Hell */
-WITH_TRA ~ajantisbg1/translations/%LANGUAGE%/crossmod_another_fine_hell.tra~ BEGIN
-  INCLUDE ~ajantisbg1/ajantissod/crossmod/crossmod_another_fine_hell.tpa~
+WITH_TRA ~ajantisbg1/Translations/%LANGUAGE%/CROSSMOD_ANOTHER_FINE_HELL.TRA~ BEGIN
+  INCLUDE ~ajantisbg1/ajantissod/Crossmod/crossmod_another_fine_hell.tpa~
 END
 
 /* BG1NPC: shield */
 ACTION_IF (FILE_EXISTS_IN_GAME ~override/x#ajshld.itm~) THEN BEGIN
 PRINT @90007 /* ~BG1NPC detected.~ */
-  EXTEND_BOTTOM ~BDAJANTI.bcs~ ~ajantisbg1/ajantissod/crossmod/bg1npc_shield.baf~ EVALUATE_BUFFER
+  EXTEND_BOTTOM ~BDAJANTI.bcs~ ~ajantisbg1/ajantissod/Crossmod/bg1npc_shield.baf~ EVALUATE_BUFFER
 END
 
 
@@ -1146,16 +1148,16 @@ PRINT @90005 /* The Boareskyr Bridge Scene mod detected. */
 // Get state for c#stff24 %after_incident_at_bridge_10% (in c#sodboabri/dialogues/bhaalheritage_boareskyr_bridge.d)
 /* @76  = ~[FF Healer (female)]Everyone saw the sign of Bhaal painting itself on the ground around you. I fear what happened here will be the source of much speculation and rumors. Let us move on and leave this place.~
 */
-OUTER_SET after_incident_at_bridge_10 = STATE_WHICH_SAYS 76 IN ~c#sodboabri/translations/autotra/%s/dialogues.tra~ FROM ~c#stff24~
-  COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/crossmod/crossmod_boareskyrbridge.d~ 
-     USING ~ajantisbg1/translations/%LANGUAGE%/game.TRA~
+OUTER_SET after_incident_at_bridge_10 = STATE_WHICH_SAYS 76 IN ~c#sodboabri/Translations/autotra/%s/dialogues.tra~ FROM ~c#stff24~
+  COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/Crossmod/crossmod_boareskyrbridge.d~
+     USING ~ajantisbg1/Translations/%LANGUAGE%/game.tra~
 END
 
 
 /* Imoen 4 Ever SoD component "Give Imoen dialogue content during chapters 8 to 12" */
 ACTION_IF FILE_EXISTS_IN_GAME ~c#imback.bcs~ THEN BEGIN
 PRINT @90002 /* ~Imoen 4 Ever SoD component "Give Imoen dialogue content during chapters 8 to 12" detected.~ */
-  COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/crossmod/crossmod_i4e_sod.d~
+  COMPILE EVALUATE_BUFFER ~ajantisbg1/ajantissod/Crossmod/crossmod_i4e_sod.d~
 END //I4E
 
 
